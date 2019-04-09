@@ -29,9 +29,9 @@ define("__API_NAME__", "Database Web API"); // API Name
 | type             | Database Type (ex. `mysql`, `psql` ecc..)                                          | mysql     |
 | table_list       | Database Tables Whitelist (Allow only the tables in this list, if empty allow all) | null      |
 | table_blacklist  | Database Tables Blacklist                                                          | null      |
-| table_docs       | Database Docoumentation (ex. /dataset/docs/table.html)                             | array()   |
-| column_list      | Columns's whitelist (Allow only the columns in this list, if empty allow all)      | null      |
-| column_blacklist | Columns's blacklist                                                                | null      |
+| table_docs       | Database Documentation (ex. /dataset/docs/table.html)                             | array()   |
+| column_list      | Database Columns's whitelist (Allow only the columns in this list, if empty allow all)      | null      |
+| column_blacklist | Database Columns's blacklist                                                                | null      |
 
 **Example**
 ```php
