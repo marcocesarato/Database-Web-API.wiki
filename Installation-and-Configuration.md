@@ -7,9 +7,6 @@
 ## Configuration
 Edit `config.php` to include a single instance of the following for each dataset (including as many instances as you have datasets):
 
-## Configuration
-Edit `config.php` to include a single instance of the following for each dataset (including as many instances as you have datasets):
-
 ### Define API Name
 ```php
 define("__API_NAME__", "Database Web API"); // API Name
@@ -33,7 +30,7 @@ define("__API_NAME__", "Database Web API"); // API Name
 | column_list      | Database Columns's whitelist (Allow only the columns in this list, if empty allow all)      | null      |
 | column_blacklist | Database Columns's blacklist                                                                | null      |
 
-**Example**
+#### Example complete with explanation
 ```php
 define("__DATASETS__", serialize(array(
 	'dataset' => array(
@@ -77,45 +74,7 @@ define("__DATASETS__", serialize(array(
 
 **Note:** All fields of `__DATASETS__` (except the name of database) are optional and will default to the above.
 
-#### Default dataset values
-```php
-array(
-	'name' => null,
-	'username' => 'root',
-	'password' => 'root',
-	'server' => 'localhost',
-	'port' => 3306,
-	'type' => 'mysql',
-	'table_docs' => $docs['dataset'],
-	'table_blacklist' => array(),
-	'table_list' => array(),
-	'column_blacklist' => array(),
-	'column_list' => array(),
-	'ttl' => 3600,
-);
-```
-
-### _(Optional)_ Config authentication system
-```php
-define("__AUTH__",  serialize(array( // Set null for disable authentication
-	'sqlite' => false, // Enabled save token on SQLite file
-	'sqlite_database' => 'api_token', // SQLite filename (only with sqlite = true)
-	'api_database' => 'dataset', // Authentication database
-	'api_table' => 'api_authentications', // API token table name
-	'users' => array(
-		'database' => 'dataset', // Database where users are stored
-		'table' => 'users', // Table where users are stored
-		'columns' => array(
-			'id' => 'user_id', // Id column name
-			'username' => 'user_name', // Username column name
-			'password' => 'password', // Password column name
-			'admin' => array('is_admin' => 1) // Admin bypass condition. With this condition true API bypass all black/whitelists and permissions. Set NULL for disable
-		),
-		'search' => array('user_id', 'email', 'username'), // Search user by these fields
-		'check' => array('active' => 1) // Some validation checks. In this case if the column 'active' with value '1'. Set NULL for disable
-	),
-)));
-```
+#### Example 
 
 Here is a dataset example for a MySQL database named “inspections,” accessed with a MySQL user named “website” and a password of “s3cr3tpa55w0rd,” with MySQL running on the same server as the website, with the standard port of 3306. All tables may be accessed by Database to API except for “cache” and “passwords,” and among the accessible tables, the “password_hint” column may not be accessed via Database to API. All of this is registered to create an API named “facility-inspections”.
 
@@ -140,3 +99,49 @@ Retrieving the contents of the table history within this dataset as JSON would b
 For a SQLite database, simply provide the path to the database in name.
 
 For an Oracle database, you can either specify a service defined in tsnames.ora (e.g. dept_spending) or you can define an Oracle Instant Client connection string (e.g., //localhost:1521/dept_spending).
+
+
+
+### _(Optional)_ Authentication system
+
+#### Auth configuration
+
+| Setting         | Description                                                       | Type  |
+|-----------------|-------------------------------------------------------------------|-------|
+| sqlite          | When enabled store token on SQLite file                          | Bool  |
+| sqlite_database | SQLite filename (only if sqlite = true)                           | Text  |
+| api_database    | Set database name where create api_table (Only if sqlite = false) (`__DATASET__`) | Text  |
+| api_table       | Set database table name where store tokens                        | Text  |
+| users           | Users table to validate                                           | Array |
+
+
+##### Users configuration
+
+| Setting  | Description                                                                                                                                                                                    | Type  |
+|----------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-------|
+| database | Database where users are stored (`__DATASET__`)                                                                                                                                                                | Bool  |
+| table    | Users table name                                                                                                                                                                               | Text  |
+| columns  | 'id' => 'user_id' // Id column name<br>'username' => 'user_name' // Username column name<br>'password' => 'password' // Password column name<br>'admin' => array('is_admin' => 1) // Admin condition (can be null) | Array |
+| search   | Search condition                                                                                                                                                                               | Text  |
+| check    | Validation users condition (ex. is_active = 1) (can be null)                                                                                                                                                 | Text |
+
+```php
+define("__AUTH__",  serialize(array( // Set null for disable authentication
+	'sqlite' => false, // Enabled save token on SQLite file
+	'sqlite_database' => 'api_token', // SQLite filename (only with sqlite = true)
+	'api_database' => 'dataset', // Authentication database
+	'api_table' => 'api_authentications', // API token table name
+	'users' => array(
+		'database' => 'dataset', // Database where users are stored
+		'table' => 'users', // Table where users are stored
+		'columns' => array(
+			'id' => 'user_id', // Id column name
+			'username' => 'user_name', // Username column name
+			'password' => 'password', // Password column name
+			'admin' => array('is_admin' => 1) // Admin bypass condition. With this condition true API bypass all black/whitelists and permissions. Set NULL for disable
+		),
+		'search' => array('user_id', 'email', 'username'), // Search user by these fields
+		'check' => array('active' => 1) // Some validation checks. In this case if the column 'active' with value '1'. Set NULL for disable
+	),
+)));
+```
