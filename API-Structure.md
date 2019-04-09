@@ -1,6 +1,3 @@
-
-## API Structure
-
 ### Format availables:
 
 - JSON
