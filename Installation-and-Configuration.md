@@ -1,6 +1,6 @@
 ## Installation
 * Set the configuration on config.php. Follow the below example to register a new dataset in config.php) Tip: It's best to provide read-only database credentials here if you want read only.
-* If you want config an auth system you must compile on the config the constant \_\_AUTH\_\_ as on the example below for enable the token authentication (need also rename `.htaccess_auth`)
+* If you want config an auth system you must compile on the config the constant `__AUTH__` as on the example below for enable the token authentication (need also rename `.htaccess_auth`)
 * If you want enable the token auth system rename `.htaccess` to `.htaccess_notauth` and after rename `.htaccess_auth` to `.htaccess`
 * Document the API. For this you can use auto-documentation using file `docs.php`
 
