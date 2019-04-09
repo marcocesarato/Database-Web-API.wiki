@@ -1,9 +1,5 @@
 # PHP Database Web API
 
-**Version:** 0.5.78 beta
-
-**Github:** https://github.com/marcocesarato/Database-Web-API
-
 **Author:** Marco Cesarato
 
 ## Description
