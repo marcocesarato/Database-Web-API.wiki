@@ -57,7 +57,7 @@ define("__DATASETS__", serialize(array(
 )));
 ```
 
-**Note:** All fields of \_\_DATASETS\_\_ (except the name of database) are optional and will default to the above.
+**Note:** All fields of `__DATASETS__` (except the name of database) are optional and will default to the above.
 
 #### Default dataset values
 ```php
